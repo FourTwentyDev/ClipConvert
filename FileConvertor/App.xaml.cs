@@ -61,8 +61,8 @@ namespace FileConvertor
             services.AddSingleton<ConverterFactory>(provider =>
             {
                 var factory = new ConverterFactory(provider);
-                
-                // Register converter types instead of instances
+
+                // Register original converter types
                 factory.RegisterConverterType(typeof(TextToPdfConverter));
                 factory.RegisterConverterType(typeof(PngToJpgConverter));
                 factory.RegisterConverterType(typeof(ExcelToCsvConverter));
@@ -82,8 +82,58 @@ namespace FileConvertor
                 factory.RegisterConverterType(typeof(Mp4ToMp3Converter));
                 factory.RegisterConverterType(typeof(M4aToMp3Converter));
                 factory.RegisterConverterType(typeof(HeicToJpgConverter));
-                
-                Logger.Log(LogLevel.Info, "App", "Registered converter types for lazy loading");
+                factory.RegisterConverterType(typeof(WavToMp3Converter));
+
+                // Register RTF converters
+                factory.RegisterConverterType(typeof(RtfToPdfConverter));
+                factory.RegisterConverterType(typeof(RtfToDocxConverter));
+                factory.RegisterConverterType(typeof(RtfToTextConverter));
+
+                // Register advanced image converters
+                factory.RegisterConverterType(typeof(GifToPngConverter));
+                factory.RegisterConverterType(typeof(GifToJpgConverter));
+                factory.RegisterConverterType(typeof(PngToGifConverter));
+                factory.RegisterConverterType(typeof(JpgToGifConverter));
+                factory.RegisterConverterType(typeof(BmpToGifConverter));
+                factory.RegisterConverterType(typeof(TiffToPngConverter));
+                factory.RegisterConverterType(typeof(TiffToJpgConverter));
+                factory.RegisterConverterType(typeof(PngToTiffConverter));
+                factory.RegisterConverterType(typeof(JpgToTiffConverter));
+                factory.RegisterConverterType(typeof(BmpToTiffConverter));
+                factory.RegisterConverterType(typeof(PngToIcoConverter));
+                factory.RegisterConverterType(typeof(IcoToPngConverter));
+                factory.RegisterConverterType(typeof(WebpToPngConverter));
+
+                // Register additional audio converters
+                factory.RegisterConverterType(typeof(FlacToMp3Converter));
+                factory.RegisterConverterType(typeof(FlacToWavConverter));
+                factory.RegisterConverterType(typeof(OggToMp3Converter));
+                factory.RegisterConverterType(typeof(AacToMp3Converter));
+                factory.RegisterConverterType(typeof(Mp3ToFlacConverter));
+
+                // Register video converters
+                factory.RegisterConverterType(typeof(AviToMp4Converter));
+                factory.RegisterConverterType(typeof(MovToMp4Converter));
+                factory.RegisterConverterType(typeof(MkvToMp4Converter));
+                factory.RegisterConverterType(typeof(WebmToMp4Converter));
+                factory.RegisterConverterType(typeof(Mp4ToAviConverter));
+
+                // Register Markdown converters
+                factory.RegisterConverterType(typeof(PdfToMarkdownConverter));
+                factory.RegisterConverterType(typeof(DocxToMarkdownConverter));
+                factory.RegisterConverterType(typeof(HtmlToMarkdownConverter));
+
+                // Register Excel advanced converters
+                factory.RegisterConverterType(typeof(ExcelToJsonConverter));
+                factory.RegisterConverterType(typeof(ExcelToXmlConverter));
+                factory.RegisterConverterType(typeof(CsvToJsonConverter));
+
+                // Register document converters
+                factory.RegisterConverterType(typeof(HtmlToDocxConverter));
+                factory.RegisterConverterType(typeof(TextToDocxConverter));
+                factory.RegisterConverterType(typeof(DocxToTextConverter));
+
+                Logger.Log(LogLevel.Info, "App", "Registered 58 converter types for lazy loading");
                 return factory;
             });
             
